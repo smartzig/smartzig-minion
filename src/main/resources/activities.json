@@ -1,0 +1,34 @@
+{
+  "activities": [
+    {
+      "id": 1,
+      "label": "Você regou a planta *{0}*?",
+      "ds_type": "HOME",
+      "cronjob": "0 9 * * *",
+      "expiration_minutes": 60,
+      "channel_name": "water-plants",
+      "id_answer_type": "YES_NO_POSTPONE",
+      "action_id_prefix": "water",
+      "response_yes": "Ótimo! Plantinha agradece.",
+      "response_no": "Tudo bem, não esqueça de regar depois!",
+      "response_postpone": "Beleza, te lembro mais tarde.",
+      "ensure_channel": false,
+      "admin_email": ""
+    },
+    {
+      "id": 2,
+      "label": "Você marcou a reunião de amanhã?",
+      "ds_type": "WORK",
+      "cronjob": "0 8 * * 1-5",
+      "expiration_minutes": 60,
+      "channel_name": "meeting-tomorrow",
+      "id_answer_type": "YES_NO_POSTPONE",
+      "action_id_prefix": "meeting",
+      "response_yes": "Ótimo!",
+      "response_no": "Tudo bem, marca quando puder.",
+      "response_postpone": "Beleza, te lembro mais tarde.",
+      "ensure_channel": true,
+      "admin_email": ""
+    }
+  ]
+}

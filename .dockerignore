@@ -1,0 +1,21 @@
+# Build outputs (rebuilt inside image)
+target/
+frontend/dist/
+frontend/node_modules/
+
+# Local config (never in image)
+application-local.yml
+.env
+.env.local
+*.local
+
+# Git and IDE
+.git
+.idea
+*.iml
+.cursor
+
+# Docs and misc (optional, reduce context)
+docs/
+*.md
+!README.md

@@ -1,0 +1,29 @@
+# Configuração única (sem profiles). Valores preenchidos; para deploy use env vars para sobrescrever.
+# Ver docs/CONFIG.md.
+
+spring:
+  application:
+    name: smartzig-minion
+
+server:
+  port: ${PORT:${SERVER_PORT:8080}}
+
+# App: URL pública e paths Slack (Request URLs = public-base-url + path)
+app:
+  public-base-url: ${APP_PUBLIC_BASE_URL:https://slack.smarzig.com}
+  slack-events-path: ${APP_SLACK_EVENTS_PATH:/slack/events}
+  slack-commands-path: ${APP_SLACK_COMMANDS_PATH:/slack/commands}
+  slack-interactions-path: ${APP_SLACK_INTERACTIONS_PATH:/slack/interactions}
+  activity-expiration-interval-ms: ${ACTIVITY_EXPIRATION_INTERVAL_MS:60000}
+
+# Slack: token e opcionais (env vars sobrescrevem em deploy)
+slack:
+  api:
+    base-url: ${SLACK_API_BASE_URL:https://slack.com/api}
+    bot-token: ${SLACK_BOT_TOKEN:}
+  webhooks: {}
+  default-channel: ${SLACK_DEFAULT_CHANNEL:water-plants}
+  admin-email: ${SLACK_ADMIN_EMAIL:smartzig@gmail.com}
+  meeting-channel-name: ${SLACK_MEETING_CHANNEL_NAME:meeting-tomorrow}
+
+# H2 em memória por padrão. Persistência: configure spring.datasource.url (Postgres ou H2 file).

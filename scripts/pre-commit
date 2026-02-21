@@ -1,0 +1,13 @@
+#!/bin/sh
+# Impede commit de arquivos com credenciais (application-local.yml, .env, etc.)
+# Instalar: cp scripts/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
+
+FORBIDDEN="application-local.yml .env .env.local"
+for f in $FORBIDDEN; do
+  if git diff --cached --name-only | grep -Fxq "$f"; then
+    echo "ERROR: Commit blocked: '$f' contains secrets and must not be committed."
+    echo "Remove it from the commit: git reset HEAD -- $f"
+    exit 1
+  fi
+done
+exit 0

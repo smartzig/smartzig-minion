@@ -1,0 +1,27 @@
+# Local config and secrets (never commit)
+application-local.yml
+.env
+.env.local
+
+# H2 file DB (local)
+data/
+
+# Build
+target/
+!.mvn/wrapper/maven-wrapper.jar
+frontend/node_modules/
+
+# IDE / Editor
+.idea/
+.vscode/
+.cursor/
+*.iml
+.project
+.classpath
+.settings/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
